@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { clearOf, mixName, skipLabel, squares, unlocked } from '../src/stems.js';
+import { clearOf, inPlay, mixName, skipLabel, squares, unlocked } from '../src/stems.js';
 
 const list = [{ id: 'a' }, { id: 'b' }, { id: 'c' }];
 
@@ -19,4 +19,10 @@ test('each try adds a layer, and the end opens them all', () => {
 
 test('squares', () => {
     assert.equal(squares(['', 'b', 'a'], 'a'), '⬛🟥🟩⬜');
+});
+
+test('new songs wait for their day', () => {
+    const list = [{ id: 'a' }, { id: 'b', from: 5 }];
+    assert.deepEqual(inPlay(list, 4).map((x) => x.id), ['a']);
+    assert.deepEqual(inPlay(list, 5).map((x) => x.id), ['a', 'b']);
 });

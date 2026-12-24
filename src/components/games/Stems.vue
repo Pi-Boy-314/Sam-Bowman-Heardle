@@ -7,7 +7,7 @@ import schedule from '@/settings/schedule.json';
 import extras from '@/settings/extras.json';
 import { fromWhere } from '@/hint';
 import gameAudio from '@/settings/game-audio.json';
-import { clearOf, LAYERS, mixName, ROW_TEXT, skipLabel, squares, TRIES, unlocked } from '@/stems';
+import { clearOf, inPlay, LAYERS, mixName, ROW_TEXT, skipLabel, squares, TRIES, unlocked } from '@/stems';
 import { songIdForDay } from '@/daily';
 import { dayId, puzzleNumber, SelectedMusic } from '@/game';
 import { todays } from '@/today';
@@ -32,7 +32,8 @@ const TIMES = Array(TRIES).fill(8); // every clip is 8 seconds
 
 // Never today's daily song, nor the one Backwards plays today.
 const avoid = [SelectedMusic.id, songIdForDay(schedule, dayId + Math.floor(schedule.order.length / 2))];
-const pick = clearOf(gameAudio.stems, todays(gameAudio.stems, 'stems', (s) => [s.id]), avoid);
+const songs = inPlay(gameAudio.stems, dayId);
+const pick = clearOf(songs, todays(songs, 'stems', (s) => [s.id]), avoid);
 const song = music.find((s) => s.id === pick.id);
 const urls = [...pick.files.map(special), moment(pick.id, 2)];
 

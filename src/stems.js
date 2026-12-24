@@ -3,6 +3,9 @@ export const LAYERS = ['Drums', 'Bass', 'Melody', 'Voice'];
 export const ROW_TEXT = ['Drums', 'Bass joins', 'Melody joins', 'Everything'];
 export const TRIES = LAYERS.length;
 
+/** The songs in play on a day. Newly added ones carry the day they join (`from`), so adding some never changes a puzzle people already have. */
+export const inPlay = (list, day) => list.filter((x) => !(x.from > day));
+
 /** `pick`, unless it is a song to stay away from: then the next one in the list that isn't. */
 export function clearOf(list, pick, avoid) {
     const from = list.indexOf(pick);
