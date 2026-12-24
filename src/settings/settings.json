@@ -1,6 +1,15 @@
 {
+  "artist": "sam",
+  "hidden": "beluga",
   "heardle-name": "Sam Bowman",
+  "site-url": "https://sam-bowman-heardle.vercel.app/",
   "start-date": "2026-01-14T06:00:00.000Z",
+  "timezone": "America/Chicago",
+  "now-playing": {
+    "title": "Chapstick for Glue",
+    "artist": "Sam Bowman",
+    "album": "Chapstick for Glue"
+  },
   "guess-number": 6,
   "times": [
     1,
@@ -84,6 +93,34 @@
   "!COMMENT!": "Variant link is  \"infinite\" when infinite is false, or \"base game\" when infinite is true",
   "variant-link": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
   "song-list-link": "https://raw.githubusercontent.com/pi-boy-314/sam-bowman-heardle/refs/heads/main/src/settings/music.json",
+  "repo": "https://github.com/Pi-Boy-314/Sam-Bowman-Heardle",
+  "links": [
+    {
+      "name": "YouTube",
+      "url": "https://www.youtube.com/@sambowmanmusic",
+      "detail": "@sambowmanmusic"
+    },
+    {
+      "name": "Spotify",
+      "url": "https://open.spotify.com/artist/4cRZTgXsG1S8tR5vtkUqxP",
+      "detail": "Artist page"
+    },
+    {
+      "name": "Apple Music",
+      "url": "https://music.apple.com/us/artist/sam-bowman/540311574",
+      "detail": "Artist page"
+    },
+    {
+      "name": "Website",
+      "url": "https://sambowmanmusic.wixsite.com/sambowmanmusic",
+      "detail": "Official site"
+    },
+    {
+      "name": "Discord",
+      "url": "https://discord.gg/tpqcmE8Gwv",
+      "detail": "Join the server"
+    }
+  ],
   "related-heardles": [
     {
       "name": "Matthew Parker Heardle",

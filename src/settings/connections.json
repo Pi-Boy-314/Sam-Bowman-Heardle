@@ -1,0 +1,482 @@
+[
+  {
+    "groups": [
+      {
+        "name": "Spooky",
+        "songs": [
+          "a-ghost-story",
+          "afraid-of-the-dark-remix",
+          "flying-dutchman",
+          "smoke-phantom-version"
+        ]
+      },
+      {
+        "name": "Starts with \"wh\"",
+        "songs": [
+          "whisper",
+          "whoosh",
+          "whos-that-guy",
+          "when-all-of-this-is-over"
+        ]
+      },
+      {
+        "name": "Sound and silence",
+        "songs": [
+          "can-you-hear-them",
+          "let-all-mortal-flesh-keep-silence",
+          "tailspin-interrobang",
+          "sonho-alto-remix"
+        ]
+      },
+      {
+        "name": "Last song on an album or EP",
+        "songs": [
+          "doxology",
+          "legend-of-atlas",
+          "fake-strong",
+          "your-eyes"
+        ]
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "name": "Time",
+        "songs": [
+          "until-tomorrow",
+          "i-thought-wed-have-more-time-sam-bowman-remix",
+          "sundial-king",
+          "summer-was-fun"
+        ]
+      },
+      {
+        "name": "Big and mighty",
+        "songs": [
+          "titan",
+          "a-colossus-alone",
+          "how-the-mighty-fall",
+          "gods-of-damascus"
+        ]
+      },
+      {
+        "name": "Science class",
+        "songs": [
+          "gravity",
+          "inertia",
+          "petrichor-circles",
+          "eclipse-you"
+        ]
+      },
+      {
+        "name": "On kindred",
+        "songs": [
+          "the-sands-of-time-are-sinking",
+          "a-mighty-fortress-is-our-god",
+          "o-christ-the-same",
+          "savior-like-a-shepherd-lead-us"
+        ]
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "name": "Colors",
+        "songs": [
+          "yellow",
+          "indigo",
+          "green",
+          "rose-colored-glasses"
+        ]
+      },
+      {
+        "name": "Homes and buildings",
+        "songs": [
+          "headroom",
+          "waiting-room",
+          "guide-us-home-feat-jaisua-sam-bowman-remix",
+          "how-firm-a-foundation"
+        ]
+      },
+      {
+        "name": "Belongs to somebody",
+        "songs": [
+          "pandoras-box",
+          "my-fathers-world",
+          "the-churchs-one-foundation",
+          "morganas-melody"
+        ]
+      },
+      {
+        "name": "With Matthew Parker",
+        "songs": [
+          "weatherboy",
+          "chaotic-neutral",
+          "burn-like-embers-re-ignited",
+          "thanks"
+        ]
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "name": "Ends in ? or !",
+        "songs": [
+          "whos-that-guy",
+          "i-get-this",
+          "tailspin-interrobang",
+          "slam-the-brakes"
+        ]
+      },
+      {
+        "name": "Light and dark",
+        "songs": [
+          "daybreaker",
+          "welcome-to-daylight",
+          "afraid-of-the-dark-remix",
+          "undersun"
+        ]
+      },
+      {
+        "name": "On your own",
+        "songs": [
+          "feel-lonely",
+          "nobody",
+          "miss-you",
+          "empty-chair-v2"
+        ]
+      },
+      {
+        "name": "Has a body part in it",
+        "songs": [
+          "legend-of-atlas",
+          "can-you-hear-them",
+          "head-above-water",
+          "your-eyes"
+        ]
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "name": "One word, starts with W",
+        "songs": [
+          "whisper",
+          "whoosh",
+          "wisteria",
+          "wings"
+        ]
+      },
+      {
+        "name": "Not, don't, won't, no",
+        "songs": [
+          "dont-need-perfect-remix",
+          "i-wont-let-go-sam-bowman-remix",
+          "no-not-one",
+          "not-so-crowded"
+        ]
+      },
+      {
+        "name": "Ends in the letter O (before any brackets)",
+        "songs": [
+          "hero",
+          "pantego",
+          "knights-of-pantego",
+          "sonho-alto-remix"
+        ]
+      },
+      {
+        "name": "Rhymes with \"ring\"",
+        "songs": [
+          "sundial-king",
+          "garden-king",
+          "do-the-next-thing",
+          "i-aint-worried-about-a-thing"
+        ]
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "name": "Signs of life",
+        "songs": [
+          "the-breath-of-heaven",
+          "if-im-breathing",
+          "is-this-what-it-means-to-be-alive",
+          "ride-of-my-life"
+        ]
+      },
+      {
+        "name": "Music words",
+        "songs": [
+          "morganas-melody",
+          "hideaway-interlude",
+          "doxology",
+          "deep-sleep-interlude"
+        ]
+      },
+      {
+        "name": "On Ghost",
+        "songs": [
+          "vagabond",
+          "vintage-vice",
+          "rose-colored-glasses",
+          "a-ghost-story"
+        ]
+      },
+      {
+        "name": "Has \"all\" in it",
+        "songs": [
+          "when-all-of-this-is-over",
+          "let-all-mortal-flesh-keep-silence",
+          "how-the-mighty-fall",
+          "were-not-really-strangers"
+        ]
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "name": "Weather and water",
+        "songs": [
+          "head-above-water",
+          "petrichor-circles",
+          "cloudburst",
+          "weatherboy"
+        ]
+      },
+      {
+        "name": "Has \"you\" in it",
+        "songs": [
+          "miss-you",
+          "eclipse-you",
+          "can-you-hear-them",
+          "your-eyes"
+        ]
+      },
+      {
+        "name": "On Legend of Max",
+        "songs": [
+          "crowley",
+          "daybreaker",
+          "el-dorado",
+          "oh-wonder"
+        ]
+      },
+      {
+        "name": "Is, was, are or be",
+        "songs": [
+          "summer-was-fun",
+          "always-will-be",
+          "the-sands-of-time-are-sinking",
+          "a-mighty-fortress-is-our-god"
+        ]
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "name": "Fire",
+        "songs": [
+          "smoke",
+          "ashes",
+          "still-burning",
+          "burn-like-embers-re-ignited"
+        ]
+      },
+      {
+        "name": "Flying",
+        "songs": [
+          "wings",
+          "flying-dutchman",
+          "mayfly",
+          "tailspin-interrobang"
+        ]
+      },
+      {
+        "name": "Greek myths",
+        "songs": [
+          "icarus",
+          "pandoras-box",
+          "titan",
+          "legend-of-atlas"
+        ]
+      },
+      {
+        "name": "Hiding the number one",
+        "songs": [
+          "someone",
+          "feel-lonely",
+          "a-colossus-alone",
+          "persephone"
+        ]
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "name": "At a sleepover",
+        "songs": [
+          "deep-sleep-interlude",
+          "daydream-blanket-fort-version",
+          "a-ghost-story",
+          "afraid-of-the-dark-remix"
+        ]
+      },
+      {
+        "name": "On Young Pop Renegades, Vol. 2",
+        "songs": [
+          "chaotic-neutral",
+          "headroom",
+          "slam-the-brakes",
+          "thanks"
+        ]
+      },
+      {
+        "name": "Ends in \"me\" (before any brackets)",
+        "songs": [
+          "next-to-me",
+          "guide-us-home-feat-jaisua-sam-bowman-remix",
+          "i-thought-wed-have-more-time-sam-bowman-remix",
+          "o-christ-the-same"
+        ]
+      },
+      {
+        "name": "Hiding a man's name",
+        "songs": [
+          "until-tomorrow",
+          "lancelot",
+          "vintage-vice",
+          "broken-clarity-sam-bowman-remix"
+        ]
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "name": "Church words",
+        "songs": [
+          "doxology",
+          "the-churchs-one-foundation",
+          "a-mighty-fortress-is-our-god",
+          "the-breath-of-heaven"
+        ]
+      },
+      {
+        "name": "Starts with the letter I",
+        "songs": [
+          "indigo",
+          "inertia",
+          "if-im-breathing",
+          "i-wont-let-go-sam-bowman-remix"
+        ]
+      },
+      {
+        "name": "Has \"his\" in it",
+        "songs": [
+          "whisper",
+          "i-get-this",
+          "is-this-what-it-means-to-be-alive",
+          "when-all-of-this-is-over"
+        ]
+      },
+      {
+        "name": "Men hiding a \"her\"",
+        "songs": [
+          "whoosh-the-preachers-version",
+          "weatherboy",
+          "my-fathers-world",
+          "savior-like-a-shepherd-lead-us"
+        ]
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "name": "Up in the sky",
+        "songs": [
+          "cloudburst",
+          "undersun",
+          "eclipse-you",
+          "welcome-to-daylight"
+        ]
+      },
+      {
+        "name": "Who is it?",
+        "songs": [
+          "someone",
+          "nobody",
+          "whos-that-guy",
+          "were-not-really-strangers"
+        ]
+      },
+      {
+        "name": "First song on an album or EP",
+        "songs": [
+          "smoke",
+          "petrichor-circles",
+          "can-you-hear-them",
+          "daybreaker"
+        ]
+      },
+      {
+        "name": "New first letter, new word",
+        "songs": [
+          "hero",
+          "wings",
+          "yellow",
+          "green"
+        ]
+      }
+    ]
+  },
+  {
+    "groups": [
+      {
+        "name": "Places",
+        "songs": [
+          "gods-of-damascus",
+          "el-dorado",
+          "pantego",
+          "knights-of-pantego"
+        ]
+      },
+      {
+        "name": "Camelot",
+        "songs": [
+          "lancelot",
+          "morganas-melody",
+          "garden-king",
+          "sundial-king"
+        ]
+      },
+      {
+        "name": "Has a double E",
+        "songs": [
+          "feel-lonely",
+          "deep-sleep-interlude",
+          "dont-need-perfect-remix",
+          "let-all-mortal-flesh-keep-silence"
+        ]
+      },
+      {
+        "name": "Hiding an animal",
+        "songs": [
+          "crowley",
+          "mayfly",
+          "not-so-crowded",
+          "flying-dutchman"
+        ]
+      }
+    ]
+  }
+]

@@ -1,138 +1,147 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+/* Shared pieces: header, buttons, cards, rows of games, result pages and dialogs. */
 @import './base.css';
+@import './games.css';
 
-/* Original custom font faces removed to use Montserrat instead */
+.top{flex:none;position:relative;z-index:2;height:var(--head);border-bottom:1px solid color-mix(in srgb,var(--text) 26%,transparent);background:linear-gradient(color-mix(in srgb,var(--page) 86%,transparent),color-mix(in srgb,var(--page) 62%,transparent))}
+.top.clear{background:none;border-color:transparent}
+.top .in{display:flex;align-items:center;justify-content:space-between;gap:8px;height:calc(var(--head) - 1px);max-width:992px;margin:0 auto;padding:0 16px}
+.home{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;height:48px;text-align:left;white-space:nowrap}
+.title{font-size:18px;font-weight:800;line-height:1.25}
+html[data-artist=matthew] .title{font-size:16px}
+.title i{font-style:normal}
+.number{font-size:14px;color:var(--quiet);line-height:1.3}
+nav{display:flex}
+nav button{min-width:40px;height:44px;padding:0 7px;font-size:15px;font-weight:600}
+nav button:last-child{padding-right:0;text-align:right}
 
-.font-title {
-    font-family: 'Montserrat', serif;
-    font-size: 2.25rem;
-    line-height: 2.25rem;
+/* The world is behind everything (world/stage.css). Whatever must be read or pressed stands on its own solid ground. */
+#app{position:relative;z-index:1}
+main{position:relative;z-index:1;width:100%;max-width:592px;margin:0 auto;padding:0 16px;animation:enter .5s .1s both}
+@keyframes enter{from{opacity:0}}
+.leaving main{animation:none;opacity:0;transition:opacity .16s}
 
-    font-style: normal;
-    font-weight: bold !important;
-    white-space: nowrap;
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 10px;border:1px solid var(--border);border-radius:3px;background:var(--page);color:var(--text);font-size:17px;font-weight:700;white-space:nowrap;text-decoration:none;flex:none}
+.btn.go{background:var(--main);border-color:var(--main);color:var(--on-main)}
+/* Still solid, so no cloud shows through */
+.btn:disabled{color:color-mix(in srgb,var(--quiet) 62%,var(--page))}
+.btn.go:disabled{background:color-mix(in srgb,var(--main) 48%,var(--page));border-color:transparent;color:var(--on-main)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:var(--page);border:1px solid var(--border);border-radius:4px;padding:20px}
+textarea{width:100%;padding:10px;background:var(--page);border:1px solid var(--field);border-radius:3px;font-size:16px;line-height:1.4;resize:none}
+
+.ink{--plate:var(--page);display:block}
+.mk{flex:none;width:28px;height:28px}
+.mk svg{width:100%;height:100%}
+.mk.body{--plate:var(--filled)}
+
+/* By day the words on the sky turn navy */
+.top{transition:color .5s}
+.by-day{--text:#0a1326;--quiet:#22314e;color:#0a1326}
+
+/* Result pages, games list and other pages that scroll */
+main.result,main.games-screen{padding-bottom:32px}
+.result{display:flex;flex-direction:column;gap:12px}
+.games-screen{display:flex;flex-direction:column}
+.games-screen>div:first-child:empty{position:absolute}
+.games-screen>.card,.games-screen>.below{margin-top:12px}
+.stage{position:relative;height:198px;flex:none}
+.stage.short{height:170px}
+.cover{position:absolute;left:0;bottom:-1px;width:140px;height:140px;object-fit:cover;border:1px solid var(--ink)}
+.answer-card{display:flex;flex-direction:column;gap:18px;margin-top:-12px}
+.song-card h2{overflow-wrap:anywhere}
+.song-card p{margin-top:2px;color:var(--quiet);font-size:15px}
+.song-card a{display:inline-flex;align-items:center;min-height:40px;font-size:15px;font-weight:600}
+.squares{display:flex;flex-wrap:wrap;gap:8px}
+.squares li{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--border);border-radius:3px;background:var(--filled)}
+.squares .unused{background:none}
+.squares .unused .mk{opacity:.5;--plate:var(--page)}
+.squares .wrong .mk{--ink:var(--wrong-light)}
+.squares .right{background:var(--right);border-color:var(--right)}
+.squares .right .mk{--ink:#fff}
+.problem{color:var(--wrong-light);font-size:15px}
+.birthday{font-size:16px;line-height:1.5}
+.next{display:flex;align-items:baseline;justify-content:space-between;padding:14px 20px;font-weight:600}
+.next b{font-size:30px;font-weight:700;line-height:1.2}
+.result section{display:flex;flex-direction:column;gap:16px}
+.more h2{margin-top:10px;text-shadow:0 1px 8px var(--page),0 0 2px var(--page)}
+.numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.numbers b{display:block;font-size:28px;font-weight:700;line-height:1.2}
+.numbers span{display:block;font-size:14px;line-height:1.25}
+.bars{display:flex;flex-direction:column;gap:7px}
+.bars li{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:center;font-size:14px}
+.bars .bar{min-width:32px;height:22px;padding:0 7px;background:var(--border);text-align:right;font-weight:700;line-height:22px}
+.bars .bar.today{background:var(--right);color:#fff}
+.club{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;font-weight:700}.club svg{flex:none;fill:currentColor}
+.strip{display:flex;flex:none;align-items:flex-end;height:118px;padding-bottom:18px;transition:color .5s}
+.strip h1{font-size:32px}
+.games{display:flex;flex-direction:column;gap:10px}
+.games .game{display:grid;grid-template-columns:48px 1fr auto;column-gap:16px;row-gap:3px;align-content:center;align-items:baseline;width:100%;min-height:84px;padding:14px 16px;text-align:left;background:var(--filled);border:1px solid var(--border);border-radius:4px}
+.figure{grid-column:1;grid-row:1/3;align-self:center;width:48px;height:48px}
+.games .figure{--plate:var(--filled)}
+@media (max-width:350px){.games .game .status{grid-column:2/-1;grid-row:auto;justify-self:start}.games .game :is(.name,.pitch){grid-column:2/-1}}
+.figure svg{width:100%;height:100%}
+.name{grid-column:2;grid-row:1;font-size:18px;font-weight:700;line-height:1.3}
+.status{grid-column:3;grid-row:1;font-size:14px;font-weight:600;color:var(--ink);text-align:right;white-space:nowrap}
+.pitch{grid-column:2/4;grid-row:2;font-size:15px;line-height:1.35;color:var(--quiet)}
+.below{display:flex;flex-direction:column;gap:10px}
+.rating{padding:14px 16px;background:var(--page);border:1px solid var(--border);border-radius:4px;text-align:center}
+.rating>*+*{margin-top:10px}
+.rating .felt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rating form{display:grid;gap:10px}
+.rating .btn{width:100%;height:40px;padding:0 4px;font-size:15px;font-weight:600}
+.rating .btn.chosen{background:var(--text);border-color:var(--text);color:var(--page)}
+.rating small{font-size:14px;line-height:1.35;color:var(--quiet)}
+dialog .rating{padding:0;border:0;text-align:left}
+
+/* Dialogs */
+dialog{margin:auto;width:calc(100% - 32px);max-width:440px;max-height:calc(100dvh - 32px);overflow-y:auto;padding:24px;background:var(--page);color:var(--text);border:1px solid var(--border);border-radius:3px}
+dialog:focus{outline:0}
+dialog::backdrop{background:rgb(0 0 0/.7)}
+.close{float:right;display:grid;place-items:center;width:44px;height:44px;margin:-12px -12px 0 8px}
+.close .icon{width:24px;height:24px}
+dialog h2{margin-bottom:16px}
+dialog h3{margin:20px 0 10px}
+dialog .numbers+h3{margin-top:24px}
+.lead{font-size:17px;margin-bottom:10px}
+.rules{list-style:disc;padding-left:20px}
+.example{margin-bottom:12px;--row:42px}
+.example p{margin-top:4px;font-size:15px}
+.links{display:grid;gap:8px}
+.other{margin:12px 0 8px}
+
+/* Small phones */
+@media (max-width:384px){
+  .title{font-size:17px}
+  html[data-artist=matthew] .title{font-size:15px}
 }
-
-.font-big {
-    font-family: 'Montserrat', serif;
-    font-size: 1.75rem;
-    line-height: 1.6rem;
+@media (max-width:359px){
+  .top .in{gap:4px}
+  .title,html[data-artist=matthew] .title{font-size:16px}
+  .title i{display:none}
+  nav button{font-size:14px}
+  .btn{font-size:15px}
 }
-
-.font-medium {
-    font-family: 'Montserrat', serif;
-    font-size: 1.5rem;
-    line-height: 1.4rem;
+@media (max-height:600px){
+  :root{--head:50px}
 }
-
-.font-input {
-    font-family: 'Montserrat', serif;
-    font-size: 1.2rem;
-    line-height: 1.1rem;
+@media (min-width:700px) and (min-height:501px){
+  .title,html[data-artist=matthew] .title{font-size:20px}
+  main.games-screen{max-width:672px}
+  .stage{height:300px}
+  .stage.short{height:250px}
+  .cover{width:180px;height:180px}
+  .strip{height:150px}
 }
-
-body, .font-small {
-    font-family: 'Montserrat', serif;
-    font-size: 1.1rem;
-    line-height: 1.1rem;
+/* Phone on its side */
+@media (max-height:500px) and (min-width:560px){
+  .stage,.stage.short{height:180px}
+  .cover{width:120px;height:120px}
+  .strip{height:90px}
 }
-
-
-html,
-body {
-    position: relative;
-    width: 100%;
-    height: 100vh;
-    margin: 0;
-    padding: 0;
-    background: var(--color-bg);
-}
-
-.flex {
-    display: flex;
-}
-
-.max-w-screen-sm {
-    max-width: 640px
-}
-.max-w-screen-md {
-    max-width: 768px;
-}
-.max-w-screen-xs {
-    max-width: 468px
-}
-
-.mx-auto {
-    margin-left: auto;
-    margin-right: auto;
-}
-
-button {
-    outline: none;
-    background-color: transparent;
-    background-image: none;
-
-    text-indent: 0.25em;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    font-weight: 700;
-
-    font-size: 1.75rem;
-    line-height: 1.3rem;
-
-    padding: 0.5rem;
-
-    border-style: none;
-
-    align-items: center;
-
-    color: #ffffff;
-
-    margin: 0;
-    font-family: 'Montserrat', sans-serif;
-}
-button:disabled {
-    color: #999999;
-}
-button:not(:disabled):active {
-    background-color: #dddddd;
-}
-button:focus {
-    border-color: #666666;
-}
-
-blockquote, dl, dd, h1, h2, h3, h4, h5, h6, hr, figure, p, pre {
-    margin: 0;
-}
-
-p a, p a:visited, p a:hover, p a:active {
-    color: var(--color-fg);
-    text-decoration: underline;
-    text-underline-offset: 2.5px;
-}
-
-a, a:visited, a:hover, a:active {
-    color: var(--color-fg);
-}
-
-input,
-button,
-select,
-textarea {
-    font-family: 'Montserrat', sans-serif;
-    font-size: inherit;
-    -webkit-padding: 0.4em 0;
-    padding: 0.4em;
-    margin: 0 0 0.5em 0;
-    box-sizing: border-box;
-    border: 1px solid #cccccc;
-    border-radius: 2px;
-}
-input:disabled {
-    color: #cccccc;
-}
-
-#video-player {
-    display: hidden;
-    opacity: 0%;
-}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Sliders */
+input[type=range] { appearance: none; width: 100%; height: 40px; margin-top: 4px; background: none; cursor: pointer; }
+input[type=range]::-webkit-slider-runnable-track { height: 8px; background: var(--well); }
+input[type=range]::-moz-range-track { height: 8px; background: var(--well); }
+input[type=range]::-webkit-slider-thumb { appearance: none; width: 28px; height: 28px; margin-top: -10px; border: 0; border-radius: 3px; background: var(--main); }
+input[type=range]::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 3px; background: var(--main); }

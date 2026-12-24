@@ -436,28 +436,28 @@
   {
     "title": "Crowley",
     "url": "https://www.youtube.com/watch?v=fszmIzs3-T0",
-    "art": "https://cdn-images.dzcdn.net/images/cover/90d222547306ba75470324c1d50bc150/250x250-000000-80-0-0.jpg",
+    "art": "https://cdn-images.dzcdn.net/images/cover/58bcf1c98ac06e86b76ef2c69b71a37e/250x250-000000-80-0-0.jpg",
     "album": "Legend of Max",
     "id": "crowley"
   },
   {
     "title": "Daybreaker",
     "url": "https://www.youtube.com/watch?v=ZsNibbnpiI0",
-    "art": "https://cdn-images.dzcdn.net/images/cover/90d222547306ba75470324c1d50bc150/250x250-000000-80-0-0.jpg",
+    "art": "https://cdn-images.dzcdn.net/images/cover/58bcf1c98ac06e86b76ef2c69b71a37e/250x250-000000-80-0-0.jpg",
     "album": "Legend of Max",
     "id": "daybreaker"
   },
   {
     "title": "El Dorado",
     "url": "https://www.youtube.com/watch?v=luUMERthkN0",
-    "art": "https://cdn-images.dzcdn.net/images/cover/90d222547306ba75470324c1d50bc150/250x250-000000-80-0-0.jpg",
+    "art": "https://cdn-images.dzcdn.net/images/cover/58bcf1c98ac06e86b76ef2c69b71a37e/250x250-000000-80-0-0.jpg",
     "album": "Legend of Max",
     "id": "el-dorado"
   },
   {
     "title": "Oh Wonder",
     "url": "https://www.youtube.com/watch?v=8JPFxUYl6XE",
-    "art": "https://cdn-images.dzcdn.net/images/cover/90d222547306ba75470324c1d50bc150/250x250-000000-80-0-0.jpg",
+    "art": "https://cdn-images.dzcdn.net/images/cover/58bcf1c98ac06e86b76ef2c69b71a37e/250x250-000000-80-0-0.jpg",
     "album": "Legend of Max",
     "id": "oh-wonder"
   },
@@ -485,7 +485,7 @@
   {
     "title": "Broken Clarity (Sam Bowman Remix)",
     "url": "https://www.youtube.com/watch?v=ZeMy2gVYolc",
-    "art": "https://cdn-images.dzcdn.net/images/cover/716ed31f5eefc1527d4999b17d2caa9e/250x250-000000-80-0-0.jpg",
+    "art": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d0/99/a3/d099a33d-6064-a533-ca01-2e388e670212/artwork.jpg/500x500bb.jpg",
     "album": "Single",
     "id": "broken-clarity-sam-bowman-remix"
   },
@@ -506,7 +506,7 @@
   {
     "title": "Always Will Be",
     "url": "https://www.youtube.com/watch?v=68hXsJNTlz8",
-    "art": "https://cdn-images.dzcdn.net/images/cover/debaf76ee1752b3595a460678f2504cd/250x250-000000-80-0-0.jpg",
+    "art": "https://cdn-images.dzcdn.net/images/cover/31403dbf7cfb42ed4f04e343942d7f9b/250x250-000000-80-0-0.jpg",
     "album": "Single",
     "id": "always-will-be"
   },
@@ -520,7 +520,7 @@
   {
     "title": "Your Eyes",
     "url": "https://www.youtube.com/watch?v=--SGDYCv_DU",
-    "art": "https://cdn-images.dzcdn.net/images/cover/90d222547306ba75470324c1d50bc150/250x250-000000-80-0-0.jpg",
+    "art": "https://cdn-images.dzcdn.net/images/cover/58bcf1c98ac06e86b76ef2c69b71a37e/250x250-000000-80-0-0.jpg",
     "album": "Legend of Max",
     "id": "your-eyes"
   },
@@ -715,7 +715,7 @@
   },
   {
     "title": "a COLOSSUS, alone",
-    "url": "https://www.youtube.com/watch?v=-10vY75ER2w",
+    "url": "https://www.youtube.com/watch?v=H-0dTv65XlA",
     "art": "https://cdn-images.dzcdn.net/images/cover/d348ce0e4859b08266b9e11d2674615e/250x250-000000-80-0-0.jpg",
     "album": "Single",
     "id": "a-colossus-alone"
@@ -754,5 +754,68 @@
     "art": "https://cdn-images.dzcdn.net/images/cover/71731d84becea4f330c53a9786be42ef/250x250-000000-80-0-0.jpg",
     "album": "Waiting Room Remixes",
     "id": "waiting-room-surfer-boi-remix"
+  },
+  {
+    "title": "If I'm Breathing",
+    "url": "https://www.youtube.com/watch?v=2o7ef6BqSsU",
+    "art": "https://cdn-images.dzcdn.net/images/cover/973d40e70d19efec366ffb64a279a2df/250x250-000000-80-0-0.jpg",
+    "album": "Single",
+    "id": "if-im-breathing"
+  },
+  {
+    "title": "I Won't Let Go (Sam Bowman Remix)",
+    "url": "https://www.youtube.com/watch?v=kbHjWkk7-b0",
+    "art": "https://cdn-images.dzcdn.net/images/cover/be9f293cefb8dad100d5dc2393618530/250x250-000000-80-0-0.jpg",
+    "album": "Single",
+    "id": "i-wont-let-go-sam-bowman-remix"
+  },
+  {
+    "title": "The Sands of Time Are Sinking",
+    "url": "https://www.youtube.com/watch?v=RirmJiK_WGg",
+    "art": "https://cdn-images.dzcdn.net/images/cover/cd97a2fe33f50ca84c98385414674d44/250x250-000000-80-0-0.jpg",
+    "album": "kindred",
+    "id": "the-sands-of-time-are-sinking"
+  },
+  {
+    "title": "A Mighty Fortress Is Our God",
+    "url": "https://www.youtube.com/watch?v=fylipUccWnc",
+    "art": "https://cdn-images.dzcdn.net/images/cover/cd97a2fe33f50ca84c98385414674d44/250x250-000000-80-0-0.jpg",
+    "album": "kindred",
+    "id": "a-mighty-fortress-is-our-god"
+  },
+  {
+    "title": "O Christ the Same",
+    "url": "https://www.youtube.com/watch?v=5tgDdv212NY",
+    "art": "https://cdn-images.dzcdn.net/images/cover/cd97a2fe33f50ca84c98385414674d44/250x250-000000-80-0-0.jpg",
+    "album": "kindred",
+    "id": "o-christ-the-same"
+  },
+  {
+    "title": "Savior Like a Shepherd Lead Us",
+    "url": "https://www.youtube.com/watch?v=-PzsG6YlnZI",
+    "art": "https://cdn-images.dzcdn.net/images/cover/cd97a2fe33f50ca84c98385414674d44/250x250-000000-80-0-0.jpg",
+    "album": "kindred",
+    "id": "savior-like-a-shepherd-lead-us"
+  },
+  {
+    "title": "Not So Crowded",
+    "url": "https://www.youtube.com/watch?v=wsslMGhk6ZA",
+    "art": "https://cdn-images.dzcdn.net/images/cover/e5562e960055a9c0ddc5a09c6d5bc3c8/250x250-000000-80-0-0.jpg",
+    "album": "Single",
+    "id": "not-so-crowded"
+  },
+  {
+    "title": "Morgana's Melody",
+    "url": "https://www.youtube.com/watch?v=hMYRlBiygrQ",
+    "art": "https://cdn-images.dzcdn.net/images/cover/df88bdea4b9bb5a82241e122a49c2228/250x250-000000-80-0-0.jpg",
+    "album": "Single",
+    "id": "morganas-melody"
+  },
+  {
+    "title": "(Green)",
+    "url": "https://www.youtube.com/watch?v=teGOPaFWMTw",
+    "art": "https://cdn-images.dzcdn.net/images/cover/df88bdea4b9bb5a82241e122a49c2228/250x250-000000-80-0-0.jpg",
+    "album": "Single",
+    "id": "green"
   }
 ]

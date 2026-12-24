@@ -1,47 +1,27 @@
 # Sam Bowman Heardle
 
-A fork of [Heardle-Base](https://github.com/s4pph1r3-dev/Heardle-Base) customized for Sam Bowman's music with enhanced UI, stats tracking, and a secure audio backend.
+A daily music guessing game for Sam Bowman's songs, based on [Heardle-Base](https://github.com/s4pph1r3-dev/Heardle-Base). Live at https://sam-bowman-heardle.vercel.app/
 
-## Key Features
+- **Daily puzzle:** one song a day, six guesses, new at midnight Central Time
+- **More games:** some new every day, others to play any time, all on the Games page. See [Bonus games](SETUP.md#bonus-games)
+- **Feedback** from every page, read with `npm run feedback`
+- Streaks, stats and shareable results
 
-- **Sam Bowman songs** with album art and metadata
-- **Secure audio backend** - clips protected during gameplay using Vercel API + LocalAudioPlayer
-- **Stats tracking** - games played, win streaks, guess distribution
+## Where things are
 
-## Quick Start
+- `src/components/` - what you see on screen
+- `src/game.js`, `src/daily.js` - the daily puzzle's rules. Each other game has a file of its own beside them
+- `src/games.js` - the list of games
+- `src/world/` - the drawn sky and everyone in it
+- `api/` - receives feedback on the published site
+- `src/players/` - our own clips during the game, YouTube after it
+- `src/settings/` - songs, calendar, settings, colors
+- `tools/` - adding songs, checking and cutting audio
+- `tests/` - run with `npm test`
 
-```sh
-# Install dependencies
-npm install
+Read the [design notes](DESIGN.md) before changing a page or making a game.
 
-# Start dev server (http://localhost:5173)
-npm run dev
-
-# Build for production
-npm run build
-
-# Preview production build
-npm run preview
-
-# Expose to network (for device testing)
-npm run dev-host
-```
-
-## Deployment
-
-For complete setup and deployment instructions (including audio download, Vercel deployment, and troubleshooting), see [SETUP.md](SETUP.md).
-
-## Project Structure
-
-- **`src/components/`** - Vue components grouped by feature
-- **`src/players/`** - Audio player interface and implementations (YouTube, SoundCloud, LocalAudio)
-- **`src/settings/`** - Configuration files (music list, game settings, themes)
-- **`src/utils/`** - Utility functions for stats and helpers
-- **`api/`** - Vercel serverless function for audio serving
-
-## Development
-
-For detailed development workflows, configuration notes, and code patterns, see the [Copilot instructions](.github/copilot-instructions.md).
+See the [setup guide](SETUP.md) for running, adding songs and publishing.
 
 ## Legal Notice
 

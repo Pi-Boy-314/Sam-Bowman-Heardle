@@ -1,8 +1,8 @@
 # Controls what `vercel --prod` uploads.
 #
 # This file exists so uploads do NOT fall back to .gitignore. That matters:
-# .gitignore excludes public/audio/*.mp3 (too large / not for GitHub), but those
-# clips MUST reach Vercel or /api/audio returns 404 for every song.
+# .gitignore excludes the clips in public/audio (too large / not for GitHub), but
+# they MUST reach Vercel or every song is silent.
 #
 # Rule of thumb: audio is deliberately absent below. Do not add it.
 
@@ -11,16 +11,39 @@ node_modules
 .venv
 dist
 dist-ssr
+dist-playtest
 coverage
 .vercel
 
 # Local tooling that has no business in a deployment
+.claude
+/songs-*
+tests
 tools
 scripts
 docs
 .vscode
 .github
 
+# Players' feedback from testing at home
+/feedback
+
 *.log
 .DS_Store
 .env*.local
+
+# Old clips from before tools/build_audio.mjs. Uploading both sets would pass
+# Vercel's 100 MB limit for free accounts.
+public/audio/*.mp3
+
+# Audio research kept in this folder (gigabytes)
+chop-hunt
+chop-hunt.zip
+/*.mp3
+
+# Design experiments
+design-lab
+
+# Working notes
+/plan.md
+/progress.md

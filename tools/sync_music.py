@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Sam Bowman Heardle - Music Catalog Sync
+Heardle music catalog sync
 
 Finds songs the artist has released that are not yet in music.json, matches each
 one to a YouTube video, and (with --apply) adds them.
@@ -36,16 +36,16 @@ USAGE
     python tools/sync_music.py --apply            # write new entries
     python tools/sync_music.py --verify           # check existing URLs still play
 
-    After --apply, download the new clips:
-        python tools/download_audio.py
+    npm run songs:add does everything: adds the songs, puts them on the calendar,
+    then downloads and sound-checks their clips.
 
 REQUIREMENTS
     yt-dlp on PATH (brew install yt-dlp, or pip install yt-dlp)
     Python 3.8+ (standard library only)
 
 CONFIG
-    Both IDs below are for this project's artist. Point them somewhere else to
-    reuse this script for a different Heardle.
+    tools/artist.json holds the artist's name, Deezer id and YouTube channel,
+    plus the titles never to suggest again.
 """
 
 import argparse
@@ -60,9 +60,17 @@ from pathlib import Path
 
 # --- Configuration -----------------------------------------------------------
 
-ARTIST_NAME = "Sam Bowman"
-DEEZER_ARTIST_ID = 11145178
-YOUTUBE_CHANNEL = "https://www.youtube.com/channel/UC4-DeiRFx7RPhooKaFAYXdA"
+SCRIPT_DIR = Path(__file__).parent
+PROJECT_ROOT = SCRIPT_DIR.parent
+MUSIC_JSON = PROJECT_ROOT / "src" / "settings" / "music.json"
+
+# The only artist-specific part. `neverAdd` lists titles you have turned down
+# (a different artist with the same name, a duplicate, an instrumental) so they
+# are not suggested again.
+ARTIST = json.loads((SCRIPT_DIR / "artist.json").read_text(encoding="utf-8"))
+ARTIST_NAME = ARTIST["name"]
+DEEZER_ARTIST_ID = ARTIST["deezerId"]
+YOUTUBE_CHANNEL = ARTIST["youtube"]
 
 # A YouTube upload is accepted as "the same recording" only if its runtime is
 # within this many seconds of Deezer's. Lyric videos often carry a few seconds of
@@ -70,18 +78,9 @@ YOUTUBE_CHANNEL = "https://www.youtube.com/channel/UC4-DeiRFx7RPhooKaFAYXdA"
 # enough to reject a different mix or a full-album upload.
 DURATION_TOLERANCE = 12
 
-SCRIPT_DIR = Path(__file__).parent
-PROJECT_ROOT = SCRIPT_DIR.parent
-MUSIC_JSON = PROJECT_ROOT / "src" / "settings" / "music.json"
-
-# Deezer lists a lot of duplicate/regional re-releases. Skip albums whose title
-# matches these (case-insensitive substring).
-ALBUM_SKIP = ()
-
-# Track titles to never add (case-insensitive substring). Empty here; the
-# Matthew Parker Heardle uses this to exclude instrumentals, whose backing track
-# is identical to the vocal version already in its list.
-TITLE_SKIP = ()
+# Instrumentals share their backing track with the vocal version, so a clip of
+# one is hard to tell from the other. That makes a round unfair, not hard.
+TITLE_SKIP = ("(instrumental)", "- instrumental", "acapella")
 
 
 # --- Helpers -----------------------------------------------------------------
@@ -182,19 +181,18 @@ def fetch_deezer_catalog(since=None):
     albums = deezer(f"artist/{DEEZER_ARTIST_ID}/albums?limit=300").get("data", [])
     albums.sort(key=lambda a: a.get("release_date", ""), reverse=True)
 
+    skip = {match_key(t) for t in ARTIST.get("neverAdd", [])}
     tracks, seen = [], set()
     for alb in albums:
         release = alb.get("release_date", "")
         if since and release < since:
-            continue
-        if any(s.lower() in alb["title"].lower() for s in ALBUM_SKIP):
             continue
 
         detail = deezer(f"album/{alb['id']}")
         time.sleep(0.2)  # be polite to the public API
         for tr in detail.get("tracks", {}).get("data", []):
             key = match_key(tr["title"])
-            if key in seen:
+            if key in seen or key in skip:
                 continue
             if any(s.lower() in tr["title"].lower() for s in TITLE_SKIP):
                 continue
@@ -227,7 +225,10 @@ def fetch_channel_videos():
             f"%(id)s{SEP}%(duration)s{SEP}%(title)s",
         ]
     )
-    return parse_yt_lines(raw)
+    videos = parse_yt_lines(raw)
+    if not videos:
+        print(f"  ! No videos found at {YOUTUBE_CHANNEL}. Check the address in tools/artist.json.", file=sys.stderr)
+    return videos
 
 
 def search_youtube(query, n=5):
@@ -357,7 +358,7 @@ def cmd_repair(music, apply):
         json.dumps(music, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
     print(f"\n✅ Repaired {len(fixed)} URLs. {len(unfixed)} still need manual attention.")
-    print("Now run: python tools/download_audio.py")
+    print("Now run: node tools/build_audio.mjs")
     return 0
 
 
@@ -383,8 +384,7 @@ def cmd_verify(music):
             print(f"  {track['title']}  ({why})")
             print(f"    id:  {track.get('id')}")
             print(f"    url: {track.get('url')}")
-        print("\nFix the url in music.json, delete the stale mp3 in public/audio/,")
-        print("then re-run tools/download_audio.py.")
+        print("\nFix the url in music.json, then run: node tools/build_audio.mjs")
     else:
         print("✅ All URLs resolve.")
     return 1 if dead else 0
@@ -504,9 +504,10 @@ def main():
     )
     print(f"\n✅ Added {added} tracks. music.json now has {len(music)}.")
     print("\nNext:")
-    print("  1. python tools/download_audio.py     # fetch the new 32s clips")
-    print("  2. npm run dev                        # check it locally")
-    print("  3. vercel --prod                      # deploy WITH the audio files")
+    print("  1. node tools/schedule.mjs       # put them on the calendar")
+    print("  2. node tools/build_audio.mjs    # download and sound-check their clips")
+    print("  3. npm run dev                   # check it locally")
+    print("  4. vercel --prod                 # deploy")
     return 0
 
 

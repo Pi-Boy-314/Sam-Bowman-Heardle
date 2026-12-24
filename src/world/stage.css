@@ -1,0 +1,53 @@
+/* The world behind every screen (parts/stage.js). Put #app above it with position: relative; z-index: 1. */
+.stage-world { position: fixed; z-index: 0; left: 0; right: 0; top: 0; height: 100vh; height: 100lvh; overflow: hidden; pointer-events: none; contain: strict; }
+.stage-world svg { display: block; overflow: visible; }
+.g-cam, .g-sky, .g-hour, .g-hour > *, .g-cam > *, .g-stars, .g-lines { position: absolute; left: 0; top: 0; }
+.g-cam, .g-sky { width: 100%; transition: transform 1.5s cubic-bezier(.45, .05, .15, 1); }
+.g-sky { transition: transform 1.5s cubic-bezier(.45, .05, .15, 1), opacity 1.2s; }
+.g-hour { width: 100%; } .g-hour.dawn, .g-hour.day { opacity: 0; display: none; }
+.g-sun, .g-keep, .stage-world .s-gate { transition: transform 1.1s cubic-bezier(.3, 0, .2, 1), opacity 1.2s; }
+.stage-world .s-dusk { width: 100%; transition: transform .8s ease-out, opacity .8s; background: linear-gradient(rgba(var(--dusk), .3) 44%, rgb(var(--dusk)) 62%, rgb(var(--dusk)) 66%, rgba(var(--dusk), .86) 78%, rgba(var(--dusk), .5) 90%, rgba(var(--dusk), 0)); }
+.g-ground { width: 100%; }
+.g-lines { transition: opacity .8s; }
+.g-birds { opacity: 0; transition: opacity .8s; } .g-birds.on { opacity: 1; }
+.s-lit { opacity: 0; transition: opacity .5s; } .s-lit.on { opacity: 1; }
+.g-body { position: absolute; opacity: .5; --ink: #f4e6bf; --plate: transparent; } .g-body svg { width: 100%; height: 100%; }
+.g-stars.t0 { animation: g-twinkle 5s ease-in-out infinite alternate; } .g-stars.t1 { animation: g-twinkle 7s -3s ease-in-out infinite alternate; } @keyframes g-twinkle { from { opacity: 1; } to { opacity: .35; } }
+.stage-world .s-who { width: 124px; height: 132px; margin: -124px 0 0 -62px; transform-origin: 50% 124px; transition: transform 1.5s cubic-bezier(.45, .05, .15, 1); }
+.s-who i { position: absolute; inset: 0; opacity: 0; transition: opacity .12s; transform-origin: 50% 94%; } .s-who i.on { opacity: 1; }
+.g-cloud { position: absolute; left: 0; top: 98px; width: 124px; height: 60px; }
+.g-grain { position: absolute; inset: 0; background-size: 128px; }
+.s-playing .s-who i.on { animation: s-sway 1.1s ease-in-out infinite alternate; } @keyframes s-sway { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg) translateY(-2px); } }
+.s-playing .g-birds { animation: s-glide 5s linear infinite alternate; } @keyframes s-glide { to { transform: translate(16px, -6px); } }
+.g-tonight { position: absolute; transition: opacity .8s; } .g-tonight svg { width: 100%; height: 100%; }
+.s-wave { animation: s-wave .42s ease-in-out infinite alternate; } @keyframes s-wave { from { transform: rotate(-7deg); } to { transform: rotate(9deg); } }
+.g-snow { position: absolute; inset: 0; transition: opacity .8s; }
+.g-flakes { position: absolute; left: 0; opacity: .8; animation: g-fall 34s linear infinite; } .g-flakes.f1 { animation-duration: 25s; } .g-flakes.f2 { animation-duration: 18s; opacity: .65; }
+@keyframes g-fall { to { transform: translate3d(0, var(--fall), 0); } }
+.g-shoot { position: absolute; animation: g-shoot 1.5s cubic-bezier(.3, .1, .6, 1) both; } @keyframes g-shoot { 0% { opacity: 0; } 18% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
+.g-shoot i { position: absolute; right: 0; top: -1.5px; width: 104px; height: 3px; border-radius: 3px; transform: rotate(var(--a)); transform-origin: 100% 50%; background: linear-gradient(90deg, rgba(255, 244, 214, 0), #fff4d6); }
+.g-burst { position: absolute; } .g-burst i { position: absolute; width: 9px; height: 9px; margin: -4px; transform: rotate(45deg); animation: g-burst 1.4s cubic-bezier(.1, .7, .3, 1) both; } @keyframes g-burst { 70% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--x), calc(var(--y) + 26px)) rotate(225deg) scale(.4); } }
+.g-feast { animation: g-feast 4.5s ease-in-out infinite alternate; }   .low .g-feast { display: none; } @keyframes g-feast { from { opacity: .82; } to { opacity: 1; } }
+.g-shards { position: absolute; } .g-shards i { position: absolute; opacity: 0; animation: g-shard 2.2s cubic-bezier(.12, .7, .3, 1) both; }
+@keyframes g-shard { 0% { opacity: 0; transform: scale(.3); } 8% { opacity: 1; } 45% { opacity: 1; transform: translate(var(--x), var(--y)) rotate(var(--t)); animation-timing-function: ease-in; } 100% { opacity: 0; transform: translate(calc(var(--x) * 1.12), calc(var(--y) + 190px)) rotate(calc(var(--t) * 1.6)); } }
+.g-float { animation: g-float 7s ease-in-out infinite alternate; } @keyframes g-float { to { transform: translateY(-5px); } }
+.stage-world.still, .stage-world.still * { transition: none !important; }
+/* The star chart's ink: class="ink" on a parent; --ink for lines, --plate for what is behind them. */
+.ink svg { display: block; overflow: visible; }
+.ink svg :is(path, circle, ellipse, rect) { fill: none; stroke: none; vector-effect: non-scaling-stroke; }
+.ink svg .thin { stroke: var(--ink); stroke-width: .8; }
+.ink svg .line, .ink svg .line > * { stroke: var(--ink); stroke-width: 1.3; }
+.ink svg .heavy { stroke: var(--ink); stroke-width: 2.2; }
+.ink svg .dash { stroke-dasharray: 1.5 3.5; }
+.ink svg .bar { stroke: var(--ink); } .ink svg .bar-ground { stroke: var(--plate); }
+.ink svg .fill { fill: var(--ink); } .ink svg .ground, .ink svg .cloud { fill: var(--plate); } .ink svg .bite { fill: var(--plate); opacity: .35; }
+.ink svg .core { fill: var(--core, var(--ink)); } .ink svg .core-line { stroke: var(--core-line, var(--plate)); stroke-width: .8; }
+.ink svg .crater { fill: var(--core-line, var(--plate)); opacity: .32; } .ink svg .rim { stroke: var(--core-line, var(--plate)); stroke-width: 1.2; }
+.ink svg text { fill: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .g-flakes { transform: translateY(var(--fall)); } .stage-world * { animation: none !important; transition: none !important; } }
+/* The player's own choices (Settings, sky.js). */
+.calm *, .calm *::before, .calm *::after { animation: none !important; transition: none !important; }
+.calm .g-flakes { transform: translateY(var(--fall)); }
+.calm :is(.g-shoot, .g-burst, .g-shards) { display: none; }
+/* Plain sky: its color and light, with no clouds, buildings, snow or creatures. */
+.plain .stage-world :is(.g-hour > :not(.g-sun), .g-front, .g-snow, .g-shards) { display: none; }

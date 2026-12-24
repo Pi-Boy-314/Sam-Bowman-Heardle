@@ -11,6 +11,7 @@ node_modules
 .DS_Store
 dist
 dist-ssr
+dist-playtest
 coverage
 *.local
 .vite
@@ -41,3 +42,16 @@ public/audio/*.m4a
 .vercel
 .env*.local
 .env*
+
+# Players' feedback from testing at home
+/feedback
+
+# Design experiments, not part of the site
+design-lab
+
+# Full songs and what the sound tools make of them (docs/SETUP.md)
+/songs-*
+
+# Working notes
+/plan.md
+/progress.md

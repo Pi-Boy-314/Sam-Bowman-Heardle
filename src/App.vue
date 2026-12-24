@@ -1,83 +1,94 @@
-<script setup lang="ts">
-// Component imports
-import Header from "@/components/Header.vue";
-import ModalBase from "@/components/Modals/ModalBase.vue";
-import {onMounted, ref, shallowRef} from "vue";
-import TutorialModal from "@/components/Modals/TutorialModal.vue";
+<script setup>
+// The frame around every page: header, dialogs, and the page the address asks for.
+import { computed, defineAsyncComponent, markRaw, onMounted, onUnmounted, ref, watch } from 'vue';
+import settings from '@/settings/settings.json';
+import { isStale, puzzleNumber } from '@/game';
+import { readSaved, writeSaved } from '@/storage';
+import { games } from '@/games';
+import { deliver } from '@/feedback';
+import { go, leaving, view } from '@/nav';
+import DailyPuzzle from '@/components/DailyPuzzle.vue';
+import ResultPage from '@/components/ResultPage.vue';
+import GamesPage from '@/components/GamesPage.vue';
+import SettingsPage from '@/components/SettingsPage.vue';
+import AboutPage from '@/components/AboutPage.vue';
+import HelpDialog from '@/components/HelpDialog.vue';
+import StatsBlock from '@/components/StatsBlock.vue';
+import PopUp from '@/components/ui/PopUp.vue';
+import GhostSpot from '@/components/GhostSpot.vue';
 
-// Vue Binding References
-const showModal = ref(false);
-const currentModal = shallowRef(null);
+const pages = {
+  daily: { is: markRaw(DailyPuzzle) }, result: { is: markRaw(ResultPage) }, games: { is: markRaw(GamesPage) },
+  settings: { is: markRaw(SettingsPage) }, about: { is: markRaw(AboutPage) },
+  ...Object.fromEntries(games.filter((g) => g.component).map((g) => [g.key, { is: markRaw(defineAsyncComponent(g.component)), props: g.props }])),
+};
+const page = computed(() => pages[view.value]);
+const dialog = ref('');
 
-// Setting Manager
-import themes from '@/settings/themes.json'
-import settings from "@/settings/settings.json"
-import MainGame from "@/components/MainGame.vue";
-
-import { currentGameState } from "@/game";
-import EndGame from "@/components/EndGame.vue";
-
-// Modal function
-function openModal(modalComponent) {
-  currentModal.value = modalComponent;
-  showModal.value = true;
+// Phones keep tabs alive for days. Coming back to one that still shows an old
+// puzzle loads the new one, instead of saving today's guesses under yesterday.
+function refreshIfStale() {
+  if (document.visibilityState === 'visible' && isStale()) window.location.reload();
 }
-function closeModal() {
-  showModal.value = false;
-}
-
+const events = [[document, 'visibilitychange'], [window, 'focus'], [window, 'pageshow']];
 onMounted(() => {
-  let r = document.querySelector(':root');
-
-  for (let theme in themes) {
-    if(theme === "!COMMENT!") continue;
-
-    let colorKey = "--color-"+theme;
-
-    let value = themes[theme]["value"];
-    if(themes[theme]["type"] === "url") value = "url('" + value + "')";
-    if(themes[theme]["type"] === "var") value = "var(" + "--color-"+value + ")";
-
-    r.style.setProperty(colorKey, value);
-  }
-
-  if(window.localStorage.getItem('firstPlay') !== "false"){
-    openModal(TutorialModal);
-    window.localStorage.setItem('firstPlay', 'false');
-  }
-
-  document.title = settings["heardle-name"] + " Heardle"
+  deliver();
+  events.forEach(([on, name]) => on.addEventListener(name, refreshIfStale));
+  document.title = `${settings['heardle-name']} Heardle`;
 });
-
+// How to play opens once, at the first sight of the daily puzzle. A shared link to another game goes straight to that game.
+watch(view, (page) => {
+  if (page !== 'daily' || !readSaved('firstPlay', true)) return;
+  dialog.value = 'help';
+  writeSaved('firstPlay', false);
+}, { immediate: true });
+onUnmounted(() => events.forEach(([on, name]) => on.removeEventListener(name, refreshIfStale)));
 </script>
 
 <template>
-  <main id='main'>
-    <ModalBase v-if="showModal" @close="closeModal">
-      <component :is="currentModal" />
-    </ModalBase>
-    <div class="no-flex">
-      <Header @create-modal="(modal)=>openModal(modal)"/>
-    </div>
-    <MainGame v-if="!currentGameState.isFinished"/>
-    <EndGame v-else/>
-  </main>
+  <div :class="{ leaving }">
+    <header class="top">
+      <div class="in">
+        <button class="home" @click="go()">
+          <span class="title">{{ settings['heardle-name'] }}<i> Heardle</i></span>
+          <span class="number" v-if="!settings.infinite">No. {{ puzzleNumber }}</span>
+        </button>
+        <nav>
+          <button @click="go('games')">Games</button>
+          <button @click="dialog = 'stats'">Stats</button>
+          <button @click="dialog = 'help'">Help</button>
+          <!-- A symbol: there is no room for another word on a small phone. -->
+          <button class="gear" aria-label="Settings" :aria-current="view === 'settings' ? 'page' : undefined" @click="go('settings')">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="3">
+              <circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M19.1 4.9l-2.8 2.8M7.7 16.3l-2.8 2.8"/>
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <component :is="page.is" :key="view" v-bind="page.props"/>
+  </div>
+  <PopUp v-if="dialog === 'stats'" title="Stats" @close="dialog = ''"><StatsBlock :at="view"/><GhostSpot place="stats"/></PopUp>
+  <HelpDialog v-if="dialog === 'help'" @close="dialog = ''"/>
+  <div id="main"></div><!-- the hidden YouTube player goes here -->
 </template>
 
-<style scoped lang="scss">
-main {
-  background: var(--color-bg);
-  color: var(--color-fg);
-
-  height: 100vh;
-  overflow: hidden;
-
-  display: flex;
-
-  flex-direction: column;
+<style>
+/* The gear's 40px reach into the page's edge, so the symbol itself lines up with everything below. */
+.top nav .gear { display: grid; place-items: center; width: 40px; margin-right: -10px; padding: 0; }
+/* While a clock runs the header is see-through and calm; the gear keeps its place but steps out. */
+.top.clear .gear { visibility: hidden; }
+/* Three words and the gear have to fit beside the longest name on a phone. */
+@media (max-width: 460px) {
+  .top .in { gap: 4px; }
+  .top nav button { padding: 0 4px; font-size: 14px; }
+  .top .title { font-size: 16px; }
+  html[data-artist=matthew] .top .title { font-size: 15px; }
 }
-
-.no-flex {
-  flex: none;
+@media (max-width: 384px) {
+  .top .title i { display: none; }
+}
+@media (max-width: 359px) {
+  .top nav button { padding: 0 2px; }
 }
 </style>

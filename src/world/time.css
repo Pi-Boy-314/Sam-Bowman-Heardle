@@ -1,0 +1,19 @@
+/* The two pretty clocks: the moon's path (moonpath.js) and the strip of glass with its round window (glass.js). Colors come from the page: --page, --well, --ink. */
+.moonpath { display: block; overflow: visible; }
+.moonpath path { fill: none; stroke-linecap: round; }
+.moonpath .p-dome { fill: var(--page); }
+.moonpath .p-edge { stroke: var(--page); stroke-width: 19; } .moonpath .p-well { stroke: var(--well); stroke-width: 11; }
+.moonpath .p-ready { stroke: color-mix(in srgb, var(--ink) 38%, var(--well)); stroke-width: 11; transition: stroke-dasharray .5s; }
+.moonpath .p-lit { stroke: color-mix(in srgb, var(--ink) calc((1 - var(--day, 0)) * 100%), #ff9a4a); stroke-width: 11; }
+.moonpath .p-cut { stroke: var(--page); stroke-width: 2.5; stroke-linecap: butt; }
+.p-halo { fill: rgb(255 238 190 / .28); } .p-rim { fill: var(--page); } .p-face { fill: #fff6da; } .p-spot { fill: #dccb9c; }
+.rose { display: block; overflow: visible; }
+.rose .r-stone { fill: var(--stone, #8c9cc0); } .rose .r-ground { fill: var(--lead, #0d1730); } .rose .r-off { fill: var(--glass-off, #22315a); }
+.r-pane { opacity: 0; transition: opacity .6s; } .r-pane.on { opacity: .86; } .r-pane.now { opacity: 1; filter: brightness(1.18); }
+.r-lead { fill: none; stroke: var(--lead, #0d1730); stroke-width: 2.6; stroke-linejoin: round; } .r-lead.thin { stroke-width: 1.8; } .pane .r-lead { stroke-width: 1.6; }
+:root[data-artist=matthew] { --stone: #fff3e2; --lead: #14253a; --glass-off: #33536d; }
+.strip-glass { position: relative; height: 14px; }
+.g-well { position: absolute; inset: 0; overflow: hidden; border-radius: 4px; background: var(--well); }
+.g-well i { position: absolute; inset: 0; } .g-ready { opacity: .36; transition: clip-path .5s; } .g-well .g-bar { inset: 0 auto 0 0; width: 3px; margin-left: -1.5px; background: var(--page); }
+/* The place in the music: a slim line, so that it never hides the pane it stands in, and it stays inside the strip. */
+.g-head { position: absolute; top: -4px; bottom: -4px; width: 4px; margin-left: -2px; border-radius: 2px; background: #fffaf0; box-shadow: 0 0 0 2px var(--page); }

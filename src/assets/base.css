@@ -1,58 +1,17 @@
-/* color palette from <https://github.com/vuejs/theme> */
-
-
-
-*, ::before,
-::after {
-  box-sizing: border-box;
-  border-width: 0;
-  border-style: solid;
-}
-
-html {
-  -moz-tab-size: 4;
-  -o-tab-size: 4;
-  tab-size: 4;
-  line-height: 1.15;
-  -webkit-text-size-adjust: 100%;
-  white-space: pre-line;
-}
-
-:root {
-  /* Default color, the same as the default .json file. should be overridden by themes.json
-                                                            and only be used for pre visualisation and testing. */
-  --color-fg: #ffffff;
-  --color-mg: #444;
-  --color-bg: #121212;
-
-  --color-modal-bg: var(--color-bg);
-
-  --color-line: #888;
-  --color-shade: rgba(0, 0, 0, 0.1);
-  --color-highlight: rgba(255, 255, 255, 0.05);
-
-  --color-positive: #1d7e05;
-  --color-negative: #ff0000;
-
-  --color-link: var(--color-line);
-
-  --color-active-field: var(--color-line);
-  --color-inactive-field: var(--color-mg);
-
-  --color-textbox: var(--color-inactive-field);
-
-  --color-placeholder: var(--color-line);
-
-  --color-submit: var(--color-positive);
-
-  --color-modal-border: var(--color-mg);
-
-  --color-button-highlight: rgb(41, 171, 224);
-
-  --color-lg: var(--color-line);
-
-  --color-lost-card: var(--color-mg);
-  --color-win-card: var(--color-positive);
-
-}
-
+/* The colors and type of docs/DESIGN.md. Always use the names. */
+:root{--page:#0a1326;--filled:#16243f;--border:#3c4b6b;--text:#fff8e6;--quiet:#b7bfd0;--ink:#f0d793;--main:#f0d793;--on-main:#0a1326;--core:#f0d793;--core-line:#0a1326;--field:#7c89a8;--well:#2a3a5c;--right:#2b7d4a;--wrong:#a5322b;--wrong-light:#ff9d8c;--head:56px;color-scheme:dark}
+:root[data-artist=matthew]{--page:#14253a;--filled:#1f3a54;--border:#4b6b82;--text:#fff3e2;--quiet:#bccfd6;--ink:#ffe3c2;--main:#f3a07a;--on-main:#14253a;--core:#fff3e2;--core-line:#7f9c97;--field:#7d9db2;--well:#33536d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--page);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{color:var(--text);font:400 16px/1.4 "Libre Franklin",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button,input,textarea{font:inherit;color:inherit;font-variant-numeric:tabular-nums}
+button{background:none;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button[aria-disabled=true],button:disabled{cursor:default}
+a{color:var(--ink)}
+ol,ul{list-style:none}
+h1{font-size:26px;font-weight:800;line-height:1.2}
+h2{font-size:22px;font-weight:800;line-height:1.2}
+h3{margin-top:4px;font-size:16px;font-weight:700}
+:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.icon{width:20px;height:20px;flex:none;display:block}

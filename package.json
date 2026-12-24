@@ -7,12 +7,19 @@
     "dev": "vite",
     "dev-host": "vite --host",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "playtest": "vite build --mode playtest --outDir dist-playtest && vite preview --outDir dist-playtest --host --port 4173 --strictPort",
+    "test": "node --test tests/",
+    "feedback": "node tools/feedback.mjs",
+    "songs": "python3 tools/sync_music.py",
+    "songs:add": "python3 tools/sync_music.py --apply && node tools/schedule.mjs && node tools/build_audio.mjs && node tools/extras.mjs",
+    "songs:check": "node tools/build_audio.mjs --report"
   },
   "dependencies": {
     "@types/youtube-player": "^5.5.11",
+    "@vercel/blob": "^3.0.1",
     "fuzzy-search": "^3.2.1",
-    "mount-vue-component": "^0.10.2",
+    "obscenity": "^0.4.6",
     "vue": "^3.5.13",
     "youtube-player": "^5.6.0"
   },
@@ -23,7 +30,7 @@
     "vite-plugin-vue-devtools": "^7.7.2"
   },
   "allowScripts": {
-    "esbuild@0.25.4": true,
+    "esbuild@0.25.12": true,
     "fsevents@2.3.3": true
   }
 }

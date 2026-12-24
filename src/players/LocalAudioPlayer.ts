@@ -1,183 +1,86 @@
-import { Player } from "./PlayerBase";
+import { Player, type Callback } from "@/players/PlayerBase";
+import settings from "@/settings/settings.json";
+import { volume } from "@/prefs";
 
 export class LocalAudioPlayer extends Player {
-    audio: HTMLAudioElement
-    Playing: boolean
-    Volume: number
-    startSeconds: number
+    private audio = new Audio();
+    private watcher: ReturnType<typeof setInterval> | null = null;
 
     constructor(url: string) {
         super(url);
-        
-        this.audio = new Audio();
-        this.audio.crossOrigin = "anonymous";
-        this.audio.src = url; // url should be like "/api/audio?id=song-1"
-        
-        this.Playing = false;
-        this.Volume = 50;
-        this.startSeconds = 0;
-
-        // Update playing state
-        this.audio.addEventListener('play', () => {
-            this.Playing = true;
-            this.updateMediaSession();
-        });
-
-        this.audio.addEventListener('pause', () => {
-            this.Playing = false;
-        });
-
-        this.audio.addEventListener('ended', () => {
-            this.Playing = false;
-        });
-
-        // Set media session metadata
-        this.updateMediaSession();
-
-        this.audio.volume = this.Volume / 100;
+        this.audio.preload = "auto";
+        this.audio.volume = volume();
+        this.audio.src = url;
+        this.audio.addEventListener("error", this.fail);
     }
 
-    private updateMediaSession(): void {
-        if ('mediaSession' in navigator) {
-            const baseUrl = window.location.origin;
-            navigator.mediaSession.metadata = new MediaMetadata({
-                title: 'Chapstick for Glue',
-                artist: 'Sam Bowman',
-                album: 'Chapstick for Glue',
-                artwork: [
-                    { src: `${baseUrl}/favicon.ico`, sizes: '48x48', type: 'image/x-icon' },
-                    { src: `${baseUrl}/favicon.ico`, sizes: '96x96', type: 'image/x-icon' },
-                    { src: `${baseUrl}/favicon.ico`, sizes: '128x128', type: 'image/x-icon' },
-                    { src: `${baseUrl}/favicon.ico`, sizes: '256x256', type: 'image/x-icon' }
-                ]
-            });
+    private fail = () => {
+        this.stopWatching();
+        this.onError?.();
+    };
 
-            // Set action handlers
-            navigator.mediaSession.setActionHandler('play', () => {
-                this.audio.play().catch(() => {});
-            });
-            navigator.mediaSession.setActionHandler('pause', () => {
-                this.audio.pause();
-            });
-            navigator.mediaSession.setActionHandler('seekbackward', null);
-            navigator.mediaSession.setActionHandler('seekforward', null);
-            navigator.mediaSession.setActionHandler('previoustrack', null);
-            navigator.mediaSession.setActionHandler('nexttrack', null);
-        }
+    private stopWatching(): void {
+        if (this.watcher !== null) clearInterval(this.watcher);
+        this.watcher = null;
     }
 
-    override PlayMusicUntilEnd(started_callback: () => void | null, finished_callback: () => void | null): void {
-        let hasStarted = false;
+    /**
+     * Play from the start until `limit` seconds of the clip have been *heard*.
+     * This follows the clip's own position. A plain timer also counted the time
+     * spent loading, so on a slow connection the 1-second guess could be silent.
+     */
+    private playUntil(limit: number, onStart: Callback, onFinish: Callback): void {
+        this.stopWatching();
+        this.setMediaSession(settings["now-playing"]);
 
-        const onPlay = () => {
-            if (!hasStarted) {
-                hasStarted = true;
-                if (started_callback != null) started_callback();
+        if (this.audio.error) this.audio.load(); // try again after a failed download
+        this.audio.currentTime = 0;
+
+        let started = false;
+        this.watcher = setInterval(() => {
+            if (!started && this.audio.currentTime > 0) {
+                started = true;
+                onStart?.();
             }
-        };
+            if (this.audio.ended || this.audio.currentTime >= limit) {
+                this.StopMusic();
+                onFinish?.();
+            }
+        }, 10);
 
-        const onEnded = () => {
-            this.audio.removeEventListener('play', onPlay);
-            this.audio.removeEventListener('ended', onEnded);
-            if (finished_callback != null) finished_callback();
-        };
-
-        this.audio.addEventListener('play', onPlay);
-        this.audio.addEventListener('ended', onEnded);
-
-        // Always reset to start position before playing
-        this.audio.currentTime = this.startSeconds;
-
-        this.audio.play().catch(e => console.log('Audio play failed:', e));
+        this.audio.play().catch((e) => {
+            // AbortError only means stop was pressed before loading finished.
+            if (e?.name !== "AbortError") this.fail();
+        });
     }
 
-    override PlayMusic(timer: number, started_callback: () => void | null, finished_callback: () => void | null): void {
-        let hasStarted = false;
-        let timeoutId: ReturnType<typeof setTimeout>;
+    override PlayMusic(timer: number, onStart: Callback, onFinish: Callback): void {
+        this.playUntil(timer, onStart, onFinish);
+    }
 
-        const onPlay = () => {
-            if (!hasStarted) {
-                hasStarted = true;
-                if (started_callback != null) started_callback();
-                
-                // Set timeout to stop playback after timer
-                timeoutId = setTimeout(() => {
-                    this.StopMusic();
-                    if (finished_callback != null) finished_callback();
-                }, timer * 1000);
-            }
-        };
-
-        const onPause = () => {
-            if (timeoutId) clearTimeout(timeoutId);
-        };
-
-        this.audio.addEventListener('play', onPlay);
-        this.audio.addEventListener('pause', onPause);
-
-        // Always reset to start position before playing
-        this.audio.currentTime = this.startSeconds;
-
-        this.audio.play().catch(e => console.log('Audio play failed:', e));
+    override PlayMusicUntilEnd(onStart: Callback, onFinish: Callback): void {
+        this.playUntil(Infinity, onStart, onFinish);
     }
 
     override StopMusic(): void {
+        this.stopWatching();
         this.audio.pause();
-        if (this.startSeconds > 0) {
-            this.audio.currentTime = this.startSeconds;
-        }
     }
 
-    override async GetCurrentMusicTime(callback: (percentage: number) => void) {
-        if (!this.Playing) {
-            callback(0);
-            return;
-        }
-
-        const adjustedMs = Math.max(0, (this.audio.currentTime - this.startSeconds) * 1000);
-        callback(adjustedMs);
+    override GetCurrentMusicTime(callback: (milliseconds: number) => void): void {
+        callback(this.audio.paused ? 0 : this.audio.currentTime * 1000);
     }
 
-    override async GetCurrentMusicLength(callback: (length: number) => void) {
-        if (this.audio.duration && !isNaN(this.audio.duration)) {
-            const adjustedMs = Math.max(0, (this.audio.duration - this.startSeconds) * 1000);
-            callback(adjustedMs);
-        } else {
-            // Wait for metadata to load
-            this.audio.addEventListener('loadedmetadata', () => {
-                const adjustedMs = Math.max(0, (this.audio.duration - this.startSeconds) * 1000);
-                callback(adjustedMs);
-            }, { once: true });
-        }
-    }
-
-    override GetVolume(): number {
-        return this.Volume;
-    }
-
-    override SetVolume(volume: number): void {
-        this.Volume = volume;
-        this.audio.volume = volume / 100;
+    override GetCurrentMusicLength(callback: (milliseconds: number) => void): void {
+        if (this.audio.duration) callback(this.audio.duration * 1000);
+        else this.audio.addEventListener("loadedmetadata", () => callback(this.audio.duration * 1000), { once: true });
     }
 
     override Destroy(): void {
-        // Stop playback
-        this.audio.pause();
-        this.audio.currentTime = this.startSeconds;
-        
-        // Remove all event listeners to prevent memory leaks
-        this.audio.removeEventListener('play', this.audio.onplay as any);
-        this.audio.removeEventListener('pause', this.audio.onpause as any);
-        this.audio.removeEventListener('ended', this.audio.onended as any);
-        
-        // Clear all listeners by replacing the audio element
-        this.audio.src = '';
-        
-        // Reset media session
-        if ('mediaSession' in navigator) {
-            navigator.mediaSession.metadata = null;
-            navigator.mediaSession.setActionHandler('play', null);
-            navigator.mediaSession.setActionHandler('pause', null);
-        }
+        this.StopMusic();
+        this.audio.removeEventListener("error", this.fail);
+        this.audio.removeAttribute("src");
+        this.audio.load();
+        this.clearMediaSession();
     }
 }
